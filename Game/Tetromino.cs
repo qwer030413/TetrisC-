@@ -1,3 +1,5 @@
+// row col is 20/10
+
 class Tetromino
 {
     public string Type { get; }

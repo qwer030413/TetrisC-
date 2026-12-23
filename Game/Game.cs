@@ -72,4 +72,28 @@ class Game
         currentPiece = new Tetromino(pieceQueue.getNext(),0,3,0);
     }
 
+     private bool CanPlace(Tetromino currentPiece)
+    {
+        bool res = true;
+        int r = currentPiece.Row;
+        int c = currentPiece.Column;
+        string type = currentPiece.Type;
+        int[,] shape = currentPiece.currentShape();
+        for(int i = 0; i < shape.GetLength(0); i++)
+        {
+            for(int j = 0; j < shape.GetLength(1); j++)
+            {
+                if(c + j < 10 && r + i < 20)
+                {
+                    if(shape[i,j] == 1 && board.boardGrid[c + j, r + i] == 1)
+                    {
+                        res = false;
+                    }
+                }
+            }
+        }
+        
+        return res;
+    }
+
 }

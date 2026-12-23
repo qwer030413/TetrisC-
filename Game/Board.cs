@@ -6,7 +6,7 @@ internal class Board
 {
     PieceQueue pieceQueue;
     Shapes shape;
-    int[,] boardGrid = new int[10, 20];
+    public int[,] boardGrid = new int[10, 20];
     public Board(PieceQueue PQ)
     {
         shape = new Shapes();
@@ -26,6 +26,7 @@ internal class Board
             j += 100;
         }
     }
+
 
     public void Draw(Tetromino currentPiece, Tetromino? holdPiece)
     {
