@@ -2,6 +2,7 @@ using Raylib_cs;
 
 internal class InputHandler
 {
+    // use IsKeyDown if we want down
     public string ReadKey()
     {
         if (Raylib.IsKeyPressed(KeyboardKey.Up))

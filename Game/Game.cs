@@ -26,6 +26,18 @@ class Game
     {
         while (!Raylib.WindowShouldClose())
         {
+            // if(!CanPlace(currentPiece.Row + 1, currentPiece.Column, currentPiece.currentShape()))
+            // {
+            //     nextPiece();
+            // }
+            if(input.ReadKey() == "D")
+            {
+                // Console.WriteLine("down");
+                if(CanPlace(currentPiece.Row + 1, currentPiece.Column, currentPiece.currentShape()))
+                {
+                    currentPiece.Row += 1;
+                }
+            }
             if(input.ReadKey() == "S")
             {
                 nextPiece();
@@ -62,6 +74,8 @@ class Game
             {
                 currentPiece.Column = 10 - currentPiece.currentShape().GetLength(1);
             }
+
+
             board.Draw(currentPiece, holdPiece);
         }
         Raylib.CloseWindow();
@@ -72,13 +86,12 @@ class Game
         currentPiece = new Tetromino(pieceQueue.getNext(),0,3,0);
     }
 
-     private bool CanPlace(Tetromino currentPiece)
+     private bool CanPlace(int r, int c, int[,] shape)
     {
         bool res = true;
-        int r = currentPiece.Row;
-        int c = currentPiece.Column;
-        string type = currentPiece.Type;
-        int[,] shape = currentPiece.currentShape();
+        // int r = currentPiece.Row;
+        // int c = currentPiece.Column;
+        // int[,] shape = currentPiece.currentShape();
         for(int i = 0; i < shape.GetLength(0); i++)
         {
             for(int j = 0; j < shape.GetLength(1); j++)
@@ -89,6 +102,10 @@ class Game
                     {
                         res = false;
                     }
+                }
+                else
+                {
+                    res = false;
                 }
             }
         }
