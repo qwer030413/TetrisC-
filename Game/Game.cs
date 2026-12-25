@@ -32,11 +32,8 @@ class Game
             // }
             if(input.ReadKey() == "D")
             {
-                // Console.WriteLine("down");
-                if(CanPlace(currentPiece.Row + 1, currentPiece.Column, currentPiece.currentShape()))
-                {
-                    currentPiece.Row += 1;
-                }
+                MoveDown();
+                Console.Write(board.boardGrid);
             }
             if(input.ReadKey() == "S")
             {
@@ -111,6 +108,39 @@ class Game
         }
         
         return res;
+    }
+
+
+    private void MoveDown()
+    {
+        int[,] cells = currentPiece.currentShape();
+
+        if (CanPlace(currentPiece.Row + 1, currentPiece.Column, cells))
+        {
+            currentPiece.Row += 1;
+        }
+        else
+        {
+            LockPiece();
+            nextPiece();
+        }
+    }
+
+    private void LockPiece()
+    {
+        int[,] temp = currentPiece.currentShape();
+        for(int i = 0; i < temp.GetLength(0); i++)
+        {
+            for(int j = 0; j < temp.GetLength(1); j++)
+            {
+                int br = currentPiece.Row + i;
+                int bc = currentPiece.Column + j;
+                if(temp[i,j] == 1)
+                {
+                    board.boardGrid[bc , br] = 1;
+                }
+            }
+        }
     }
 
 }

@@ -64,6 +64,24 @@ internal class Board
         {
             newShape = shape.RotateShape(newShape);
         }
+
+        for (int row = 0; row < 20; row++)
+        {
+            for (int column = 0; column < 10; column++)
+            {
+                if (boardGrid[column, row] == 1)
+                {
+                    int cellX = 300 + column * 30;
+                    int cellY = 200 + row * 30;
+
+                    Raylib.DrawRectangle(
+                        cellX, cellY, 30, 30, Color.White);
+
+                    Raylib.DrawRectangleLines(
+                        cellX, cellY, 30, 30, Color.Black);
+                }
+            }
+        }
         shape.DrawShape(currentPiece.currentShape(), x, y, 30, Shapes.Colors[type]);
         DrawNext5Pieces();
 
